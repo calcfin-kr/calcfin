@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CalcFin - 무료 계산기 모음 40가지 | 금융·건강·날짜·광고</title>
-<meta name="description" content="대출·급여·건강·날짜·생활요금·사업 계산기 40개를 모았습니다. 계산 기준과 입력 조건을 확인하고 필요한 값을 비교해 보세요.">
+<meta name="description" content="연봉 실수령액, 퇴직금, 대출 이자, 전기요금 등 40개 무료 계산기. 산식과 가정을 함께 확인하세요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="common.css">
@@ -19,6 +19,16 @@
 .hero-stats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;margin-bottom:36px;}
 .hero-stat-v{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:var(--accent);}
 .hero-stat-l{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);letter-spacing:1px;margin-top:4px;}
+
+/* 상황별 바로가기 */
+.quick{max-width:720px;margin:0 auto 40px;}
+.quick h2{font-size:17px;margin-bottom:12px;}
+.quick-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+.quick-label{min-width:180px;font-size:13px;color:var(--text-muted);}
+.quick-links{display:flex;gap:8px;flex-wrap:wrap;}
+.quick-links a{font-size:13px;color:var(--accent);text-decoration:none;border:1px solid rgba(0,212,170,.3);border-radius:6px;padding:6px 12px;}
+.quick-links a:hover{background:rgba(0,212,170,.08);}
+@media(max-width:600px){.quick-label{flex-basis:100%;}}
 
 /* 검색 */
 .search-wrap{max-width:500px;margin:0 auto 48px;position:relative;animation:fadeUp .6s ease .2s both;}
@@ -69,13 +79,15 @@
   <div class="hero">
     <div class="hero-badge">FREE CALCULATOR HUB</div>
     <h1><em>40가지</em><br>무료 계산기</h1>
-    <p class="hero-desc">금융·건강·날짜·광고·생활요금까지<br>자주 쓰는 계산기를 한 곳에서</p>
+    <p class="hero-desc">월급·대출·세금·공공요금이 궁금할 때,<br>계산 방법과 가정까지 함께 확인하세요</p>
     <div class="hero-stats">
       <div><div class="hero-stat-v">40</div><div class="hero-stat-l">계산기</div></div>
       <div><div class="hero-stat-v">6</div><div class="hero-stat-l">카테고리</div></div>
       <div><div class="hero-stat-v">100%</div><div class="hero-stat-l">무료</div></div>
     </div>
   </div>
+
+  <nav class="quick" aria-label="상황별 바로가기"><h2>상황별 바로가기</h2><div class="quick-row"><div class="quick-label">이직·연봉 협상</div><div class="quick-links"><a href="/04-salary">연봉 실수령액</a><a href="/05-hourly">시급</a><a href="/06-monthly">월급</a></div></div><div class="quick-row"><div class="quick-label">퇴사를 앞두고</div><div class="quick-links"><a href="/07-severance">퇴직금</a></div></div><div class="quick-row"><div class="quick-label">대출을 알아볼 때</div><div class="quick-links"><a href="/01-loan">대출</a><a href="/15-mortgage">주택담보대출</a><a href="/14-car-loan">자동차 대출</a></div></div><div class="quick-row"><div class="quick-label">목돈을 모을 때</div><div class="quick-links"><a href="/12-savings">적금</a><a href="/13-deposit">예금</a><a href="/02-compound">복리</a></div></div><div class="quick-row"><div class="quick-label">이번 달 고지서가 걱정될 때</div><div class="quick-links"><a href="/29-electricity">전기요금</a><a href="/30-gas-bill">가스요금</a></div></div></nav>
 
   <!-- 검색 -->
   <div class="search-wrap">
@@ -186,12 +198,14 @@
 
 
   <section class="editorial-content index-guide" aria-labelledby="guide-title">
-    <h2 id="guide-title">CalcFin 계산기 이용 안내</h2>
-    <p>CalcFin은 금융·급여, 건강, 날짜, 생활요금과 사업 지표를 직접 입력해 비교할 수 있는 계산기 모음입니다. 먼저 범주를 선택하거나 검색창에 계산기 이름을 입력한 뒤, 해당 도구의 입력 항목과 페이지별 계산 기준을 확인하세요.</p>
-    <h3>계산 결과의 기준</h3>
-    <p>각 계산기는 화면에 입력한 값과 페이지에 안내된 산식·가정을 사용해 결과를 표시합니다. 실제 금융상품, 급여, 세금, 공공요금, 환율과 건강 상태에는 별도의 조건과 최신 기준이 적용될 수 있으므로 계산 결과를 확정 금액이나 전문적인 진단으로 간주하지 마세요.</p>
-    <h3>이용할 때 확인할 점</h3>
-    <p>입력값의 단위와 기준 날짜를 확인하고, 실제 계약·신고·진료·청구에 사용하기 전에는 해당 기관의 자료를 확인하세요. 건강·임신·대출·세금 관련 결과는 참고용이며 전문가의 판단을 대신하지 않습니다. 사이트의 개인정보 처리 내용과 이용 조건은 <a href="/privacy">개인정보처리방침</a>과 <a href="/terms">이용약관</a>에서 확인할 수 있습니다.</p>
+    <h2 id="guide-title">계산 결과, 이렇게 활용하세요</h2>
+    <p>CalcFin은 입력한 값으로 바로 계산해 보는 무료 도구입니다. 각 계산기 페이지에서 사용한 산식과 가정을 확인할 수 있습니다.</p>
+    <h3>어떤 기준으로 계산하나요</h3>
+    <p>연봉 실수령액은 4대보험 요율과 근로소득 간이세액표 산식을 바탕으로 추정합니다. 전기요금은 주택용 누진 요금표를 적용합니다. 가스·수도·배송비와 환율은 <strong>예시 값</strong>이므로 실제 단가를 확인해야 합니다.</p>
+    <h3>결과가 실제와 다를 수 있는 이유</h3>
+    <p>개인별 세액공제, 금융회사의 우대금리, 지역별 공공요금, 검침 기간에 따라 금액이 달라집니다. 계약이나 신고 전에는 해당 기관의 안내를 확인하세요.</p>
+    <h3>오류를 발견하셨다면</h3>
+    <p>계산이 이상하거나 기준이 바뀐 것을 발견하면 <a href="/contact">문의 페이지</a>로 알려 주세요.</p>
   </section>
 
   <div class="site-footer">
