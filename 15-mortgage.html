@@ -14,7 +14,7 @@
 function fw(n){if(n>=100000000)return(n/100000000).toFixed(1)+'억원';return Math.round(n/10000).toLocaleString()+'만원'}
 function calc(){
   const home=+document.getElementById('home').value,loan=+document.getElementById('loan').value,r=+document.getElementById('r').value,y=+document.getElementById('y').value,inc=+document.getElementById('inc').value;
-  const m=y*12,mr=r/100/12,pay=Math.round(loan*mr*Math.pow(1+mr,m)/(Math.pow(1+mr,m)-1));
+  const m=y*12,mr=r/100/12,pay=Math.round(mr>0?loan*mr*Math.pow(1+mr,m)/(Math.pow(1+mr,m)-1):loan/m);
   const tp=pay*m,ti=tp-loan,ltv=(loan/home*100).toFixed(1),dsr=(pay*12/inc*100).toFixed(1);
   document.getElementById('res').innerHTML=`<div class="card-title">주담대 계산 결과</div><div class="result-hero r2"><div class="ri hl"><div class="rl">월 상환금</div><div class="rv">${pay.toLocaleString()}원</div></div><div class="ri danger"><div class="rl">총 이자</div><div class="rv">${fw(ti)}</div></div><div class="ri ${+ltv>70?'danger':'info'}"><div class="rl">LTV</div><div class="rv">${ltv}%</div><div class="rs">${+ltv>70?'❌ 규제 초과':'✅ 기준 충족'}</div></div><div class="ri ${+dsr>40?'danger':'gold'}"><div class="rl">DSR</div><div class="rv">${dsr}%</div><div class="rs">${+dsr>40?'❌ 40% 초과':'✅ 기준 충족'}</div></div></div>`
 }calc();</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9570087715213390"
@@ -29,13 +29,13 @@ function calc(){
 <li>DSR은 소득 대비 모든 대출의 연간 원리금 상환 부담을 평가하는 지표입니다.</li>
 <li>실제 심사에는 규제, 금융기관 기준과 개인 조건이 추가로 적용될 수 있습니다.</li>
 </ul>
-<h3>예시</h3>
-<p>주택 가격만으로 계산한 담보 한도가 실제 승인 금액과 같다고 볼 수 없습니다. 기존 대출과 소득 조건을 함께 확인해야 합니다.</p>
 <h3>공식 자료</h3>
 <p>대출 규제와 금융소비자 안내는 금융위원회(https://www.fsc.go.kr/) 및 금융감독원(https://www.fss.or.kr/)의 최신 자료를 확인하세요.</p>
-<p class="editorial-note">계산 결과는 입력값과 페이지에 설명된 가정에 따른 참고 정보입니다. 실제 계약·신고·의료·공공요금·광고 수익은 공식 자료와 실제 이용 내역을 기준으로 확인하세요.</p>
-<div class="editorial-extra"><h3>계산 산식과 적용 기준</h3><p>월 상환금은 원리금균등 공식으로 계산하고 총 이자 = 월 상환금 × 개월 수 − 대출 금액입니다. LTV(%) = 대출 금액 ÷ 주택 가격 × 100, DSR(%) = 월 상환금 × 12 ÷ 연 소득 × 100입니다. 이 계산기의 DSR은 입력한 이 대출 하나의 원리금만 반영하므로 기존 대출이 있으면 실제 DSR은 더 높습니다. 규제 여부 표시는 단순 기준(LTV 70%, DSR 40% 등)에 따른 참고용입니다.</p><h3>계산 예시</h3><p>5억 원 주택에 3억 원을 연 4%, 30년 원리금균등으로 대출받으면 월 상환금은 약 143만 원, 총 이자는 약 2억 1,500만 원입니다. LTV는 60%이고, 연 소득이 6,000만 원이면 DSR은 약 28.6%입니다.</p><h3>활용 팁</h3><ul><li>LTV·DSR 한도는 지역, 주택 수, 차주 유형, 시기에 따라 달라지므로 계산 결과를 한도 판정이 아닌 참고치로 보세요.</li><li>기존 신용대출·카드론 등 다른 대출이 있으면 DSR이 더 높아집니다.</li><li>금리 상승 시나리오(예: +1%p)를 넣어 상환 여력을 점검해 두면 좋습니다.</li></ul><h3>자주 묻는 질문</h3><p class="faq-q"><strong>Q. LTV와 DSR은 어떻게 다른가요?</strong><br>A. LTV는 집값 대비 대출 비율이고, DSR은 소득 대비 연간 원리금 상환 비율입니다. 담보 가치와 상환 능력을 각각 보는 지표입니다.</p><p class="faq-q"><strong>Q. DSR 계산에 어떤 대출이 포함되나요?</strong><br>A. 주택담보대출, 신용대출, 자동차 할부, 카드론 등 대부분의 대출 원리금이 합산됩니다. 세부 포함 범위는 금융당국 기준을 확인하세요.</p><p class="faq-q"><strong>Q. 계산 결과가 곧 대출 가능 금액인가요?</strong><br>A. 아닙니다. 실제 한도는 금융기관 심사, 신용 점수, 담보 평가액, 최신 규제에 따라 결정됩니다.</p></div>
-  </section>
+<p class="editorial-note">계산 결과는 참고용 추정치입니다. 계약·신고 전에는 해당 기관이나 금융회사의 안내를 확인하세요.</p>
+<div class="editorial-guide"><h3>LTV와 DSR은 다르게 봅니다</h3><p>LTV는 집값에서 대출이 차지하는 비율이고, DSR은 연 소득에서 모든 대출의 연간 원리금 상환액이 차지하는 비율입니다. 이 계산기의 DSR은 입력한 대출 한 건만 반영하므로 신용대출 등 다른 부채가 있으면 실제 비율은 더 높습니다.</p><p>실제 심사에서는 스트레스 금리가 더해지고 지역·주택 수에 따라 한도가 달라지므로 금융회사에서 확인해야 합니다.</p></div>
+  <div class="editorial-extra"><h3>계산 산식과 적용 기준</h3><p>월 상환금은 원리금균등 공식으로 계산하고 총 이자 = 월 상환금 × 개월 수 − 대출 금액입니다. LTV(%) = 대출 금액 ÷ 주택 가격 × 100, DSR(%) = 월 상환금 × 12 ÷ 연 소득 × 100입니다. 이 계산기의 DSR은 입력한 이 대출 하나의 원리금만 반영하므로 기존 대출이 있으면 실제 DSR은 더 높습니다. 규제 여부 표시는 단순 기준(LTV 70%, DSR 40% 등)에 따른 참고용입니다.</p><h3>계산 예시</h3><p>5억 원 주택에 3억 원을 연 4%, 30년 원리금균등으로 대출받으면 월 상환금은 약 143만 원, 총 이자는 약 2억 1,500만 원입니다. LTV는 60%이고, 연 소득이 6,000만 원이면 DSR은 약 28.6%입니다.</p><h3>활용 팁</h3><ul><li>LTV·DSR 한도는 지역, 주택 수, 차주 유형, 시기에 따라 달라지므로 계산 결과를 한도 판정이 아닌 참고치로 보세요.</li><li>기존 신용대출·카드론 등 다른 대출이 있으면 DSR이 더 높아집니다.</li><li>금리 상승 시나리오(예: +1%p)를 넣어 상환 여력을 점검해 두면 좋습니다.</li></ul><h3>자주 묻는 질문</h3><p class="faq-q"><strong>Q. LTV와 DSR은 어떻게 다른가요?</strong><br>A. LTV는 집값 대비 대출 비율이고, DSR은 소득 대비 연간 원리금 상환 비율입니다. 담보 가치와 상환 능력을 각각 보는 지표입니다.</p><p class="faq-q"><strong>Q. DSR 계산에 어떤 대출이 포함되나요?</strong><br>A. 주택담보대출, 신용대출, 자동차 할부, 카드론 등 대부분의 대출 원리금이 합산됩니다. 세부 포함 범위는 금융당국 기준을 확인하세요.</p><p class="faq-q"><strong>Q. 계산 결과가 곧 대출 가능 금액인가요?</strong><br>A. 아닙니다. 실제 한도는 금융기관 심사, 신용 점수, 담보 평가액, 최신 규제에 따라 결정됩니다.</p></div>
+  <nav class="editorial-related" aria-label="관련 계산기"><h3>관련 계산기</h3><div class="related-grid"><a class="related-link" href="/16-card-interest">카드 이자 계산기<span class="arr" aria-hidden="true">→</span></a><a class="related-link" href="/17-tax">세금 계산기<span class="arr" aria-hidden="true">→</span></a><a class="related-link" href="/14-car-loan">자동차 할부 계산기<span class="arr" aria-hidden="true">→</span></a></div></nav>
+</section>
 <!-- CALCFIN 수동광고 -->
 <ins class="adsbygoogle"
      style="display:block"
