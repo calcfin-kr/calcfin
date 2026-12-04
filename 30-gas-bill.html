@@ -5,6 +5,7 @@
 <div class="two-col"><div class="card anim-1"><div class="card-title">사용량 정보</div>
 <div class="field"><label>월 사용량</label><div class="input-wrap"><input type="number" id="m3" value="30" min="0" max="500" step="0.1"><span class="unit">m³</span></div><input type="range" id="m3R" min="0" max="200" step="1" value="30"><div class="slider-labels"><span>0</span><span>200m³</span></div></div>
 <div class="field"><label>계절 선택</label><div class="btn-group"><button class="btn-opt active" data-s="spring">봄·가을</button><button class="btn-opt" data-s="summer">여름</button><button class="btn-opt" data-s="winter">겨울</button></div></div>
+<div class="field"><label>단가 직접 입력 (원/m³, 비우면 계절별 예시 단가)</label><div class="input-wrap"><input type="number" id="unit" min="0" placeholder="고지서의 단가 입력"></div></div>
 <button class="calc-btn" onclick="calc()">계산하기</button></div>
 <div class="card anim-2" id="res"><div class="empty-state"><div class="empty-icon">🔥</div><div>사용량을 입력하고 계산하세요</div></div></div></div>
 <script>
@@ -15,7 +16,7 @@ sy('m3','m3R');
 function fw(n){return Math.round(n).toLocaleString()+'원'}
 function calc(){
   const m3=+document.getElementById('m3').value;
-  const unitPrice={spring:840,summer:780,winter:970}[season];
+  const unitPrice=+document.getElementById('unit').value||{spring:840,summer:780,winter:970}[season];
   const base=1900,usage=Math.round(m3*unitPrice);
   const sub=base+usage,vat=Math.round(sub*0.1),total=sub+vat;
   document.getElementById('res').innerHTML=`<div class="card-title">가스요금 계산 결과</div><div class="result-hero r2"><div class="ri hl"><div class="rl">예상 청구액</div><div class="rv">${fw(total)}</div></div><div class="ri"><div class="rl">사용 요금</div><div class="rv">${fw(usage)}</div></div><div class="ri info"><div class="rl">기본요금</div><div class="rv">${fw(base)}</div></div><div class="ri gold"><div class="rl">부가세 (10%)</div><div class="rv">${fw(vat)}</div></div></div>
@@ -36,9 +37,10 @@ function calc(){
 <p>지난달과 사용량을 비교하거나 예산을 세우는 참고값으로 활용하고, 실제 청구액은 공급사의 고지서를 기준으로 확인하세요.</p>
 <h3>주의사항</h3>
 <p>지역별 요금과 요금표가 변경될 수 있으므로 공급사 안내를 확인해야 합니다.</p>
-<p class="editorial-note">계산 결과는 입력값과 페이지에 설명된 가정에 따른 참고 정보입니다. 실제 계약·신고·의료·공공요금·광고 수익은 공식 자료와 실제 이용 내역을 기준으로 확인하세요.</p>
-<div class="editorial-extra"><h3>계산 산식과 적용 기준</h3><p>예상 청구액 = (기본요금 1,900원 + 사용량 × 계절별 단가) × 1.1입니다. 단가는 봄·가을 840원/m³, 여름 780원/m³, 겨울 970원/m³로 가정하며 부가세 10%를 더합니다. 지역 도시가스사와 열량 단가, 정산 방식에 따라 실제 요금은 달라집니다.</p><h3>계산 예시</h3><p>봄철에 20m³를 사용하면 사용 요금은 16,800원이고 기본요금 1,900원을 더한 18,700원에 부가세 1,870원을 더해 약 20,570원입니다. 겨울철에 같은 20m³를 쓰면 단가 차이로 약 23,000원대가 됩니다.</p><h3>활용 팁</h3><ul><li>겨울철 난방 사용량이 급증하므로 월별 사용량 추이를 비교해 보세요.</li><li>도시가스사의 요금표와 열량 단가를 확인하면 정확도가 높아집니다.</li><li>보일러 온도를 1~2도 낮추면 사용량이 줄어듭니다.</li></ul><h3>자주 묻는 질문</h3><p class="faq-q"><strong>Q. 가스 사용량은 m³와 MJ 중 무엇인가요?</strong><br>A. 고지서에는 사용량(m³)과 열량(MJ)이 함께 표기됩니다. 이 계산기는 m³ 기준입니다.</p><p class="faq-q"><strong>Q. 지역마다 요금이 다른가요?</strong><br>A. 네. 도시가스 회사별로 공급 비용이 달라 단가가 다릅니다.</p><p class="faq-q"><strong>Q. 기본요금은 사용량이 없어도 내나요?</strong><br>A. 대체로 계량기 사용 여부와 관계없이 기본요금이 부과됩니다.</p></div>
-  </section>
+<p class="editorial-note">실제 요금은 공급사·운송사의 요금표와 고지 내역을 기준으로 확인하세요.</p>
+<div class="editorial-extra"><h3>계산 산식과 적용 기준</h3><p>예상 청구액 = (기본요금 1,900원 + 사용량 × 계절별 단가) × 1.1입니다. 기본 단가(봄·가을 840원/m³, 여름 780원/m³, 겨울 970원/m³)는 공식 요금이 아닌 예시이며, 고지서의 단가를 직접 입력할 수 있습니다. 부가세 10%를 더합니다. 지역 도시가스사와 열량 단가, 정산 방식에 따라 실제 요금은 달라집니다.</p><h3>계산 예시</h3><p>봄철에 20m³를 사용하면 사용 요금은 16,800원이고 기본요금 1,900원을 더한 18,700원에 부가세 1,870원을 더해 약 20,570원입니다. 겨울철에 같은 20m³를 쓰면 단가 차이로 약 23,000원대가 됩니다.</p><h3>활용 팁</h3><ul><li>겨울철 난방 사용량이 급증하므로 월별 사용량 추이를 비교해 보세요.</li><li>도시가스사의 요금표와 열량 단가를 확인하면 정확도가 높아집니다.</li><li>보일러 온도를 1~2도 낮추면 사용량이 줄어듭니다.</li></ul><h3>자주 묻는 질문</h3><p class="faq-q"><strong>Q. 가스 사용량은 m³와 MJ 중 무엇인가요?</strong><br>A. 고지서에는 사용량(m³)과 열량(MJ)이 함께 표기됩니다. 이 계산기는 m³ 기준입니다.</p><p class="faq-q"><strong>Q. 지역마다 요금이 다른가요?</strong><br>A. 네. 도시가스 회사별로 공급 비용이 달라 단가가 다릅니다.</p><p class="faq-q"><strong>Q. 기본요금은 사용량이 없어도 내나요?</strong><br>A. 대체로 계량기 사용 여부와 관계없이 기본요금이 부과됩니다.</p></div>
+  <nav class="editorial-related" aria-label="관련 계산기"><h3>관련 계산기</h3><div class="related-grid"><a class="related-link" href="/31-water-bill">수도요금 계산기<span class="arr" aria-hidden="true">→</span></a><a class="related-link" href="/32-shipping">배송비 계산기<span class="arr" aria-hidden="true">→</span></a><a class="related-link" href="/29-electricity">전기요금 계산기<span class="arr" aria-hidden="true">→</span></a></div></nav>
+</section>
 <!-- CALCFIN 수동광고 -->
 <ins class="adsbygoogle"
      style="display:block"
