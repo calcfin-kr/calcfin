@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>BMI와 기초대사량, 숫자를 읽는 법과 한계 | CalcFin</title><meta name="description" content="BMI 판정 기준(대한비만학회)과 한계, 기초대사량(BMR)과 활동 대사량 계산 방법을 예시와 함께 정리했습니다."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css">
+<style>
+.guide-meta{font-size:12px;color:var(--text-muted);margin:-4px 0 18px;font-family:'DM Mono',monospace;}
+.guide-table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:13px;}
+.guide-table th,.guide-table td{border:1px solid var(--border);padding:8px 10px;text-align:right;color:var(--text-muted);white-space:nowrap;}
+.guide-table th{color:var(--text);background:rgba(255,255,255,.03);}
+.guide-table td:first-child,.guide-table th:first-child{text-align:left;}
+.table-scroll{overflow-x:auto;}
+.guide-cta{display:inline-block;margin:4px 0 12px;padding:10px 18px;border:1px solid rgba(0,212,170,.4);border-radius:8px;color:var(--accent);text-decoration:none;font-size:14px;}
+.guide-list{list-style:none;margin:0;padding:0;}
+.guide-list li{border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:12px;}
+.guide-list a{color:var(--text);font-weight:600;text-decoration:none;font-size:16px;}
+.guide-list p{margin:6px 0 0;}
+</style>
+<link rel="canonical" href="https://calcfin.kr/guide-bmi-bmr">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"BMI와 기초대사량, 숫자를 읽는 법과 한계","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"ko","mainEntityOfPage":"https://calcfin.kr/guide-bmi-bmr"}</script>
+</head><body><nav class="site-nav"><div class="nav-inner"><a href="/" class="site-logo">CALCFIN</a><a href="/guides" class="nav-home">← 가이드 글</a></div></nav><div class="container"><div class="page-header"><div class="header-badge">GUIDE</div><h1>BMI와 기초대사량, 숫자를 읽는 법과 한계</h1></div>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9570087715213390"
+     crossorigin="anonymous"></script>
+<article class="editorial-content">
+<p class="guide-meta">작성·검토 2026년 12월 13일 · 계산 예시는 CalcFin 계산기 기준</p>
+<p>BMI와 기초대사량은 건강 관련 계산기에서 가장 자주 쓰는 두 숫자입니다. 둘 다 간단한 식으로 나오는 추정값이어서, 어떤 뜻이고 어디까지 믿을 수 있는지 알고 쓰는 것이 중요합니다.</p>
+<h2>BMI는 무엇인가</h2>
+<p>체질량지수(BMI)는 체중(kg)을 키(m)의 제곱으로 나눈 값입니다. 키 170cm에 체중 70kg이라면 70 ÷ (1.7 × 1.7) = 24.2입니다. 체중과 키만 알면 계산할 수 있어 간편하지만, 몸의 구성은 알려 주지 못합니다.</p>
+<h3>한국의 판정 기준</h3>
+<p>대한비만학회는 한국인을 포함한 아시아인이 서양인보다 낮은 BMI에서도 대사질환 위험이 높다는 근거에 따라 다음 기준을 사용합니다.</p>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>BMI</th><th>분류</th></tr></thead><tbody><tr><td>18.5 미만</td><td>저체중</td></tr><tr><td>18.5 ~ 22.9</td><td>정상</td></tr><tr><td>23 ~ 24.9</td><td>비만 전단계(과체중)</td></tr><tr><td>25 ~ 29.9</td><td>1단계 비만</td></tr><tr><td>30 ~ 34.9</td><td>2단계 비만</td></tr><tr><td>35 이상</td><td>3단계 비만</td></tr></tbody></table></div>
+<p>서양의 기준(과체중 25~29.9, 비만 30 이상)과 다르므로 해외 자료를 볼 때는 어떤 기준인지 확인해야 합니다. CalcFin BMI 계산기는 30 이상을 "고도비만"으로 간단히 표시하는데, 학회 분류로는 2단계와 3단계가 여기에 해당합니다.</p>
+<h3>키별 정상 체중 범위 예시</h3>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>키</th><th>정상 체중 범위(BMI 18.5~22.9)</th></tr></thead><tbody><tr><td>160cm</td><td>약 47.4 ~ 58.6kg</td></tr><tr><td>170cm</td><td>약 53.5 ~ 66.2kg</td></tr><tr><td>175cm</td><td>약 56.7 ~ 70.1kg</td></tr></tbody></table></div>
+<h3>BMI의 한계</h3>
+<ul><li><strong>근육량과 체지방을 구분하지 못합니다.</strong> 근육이 많은 사람은 BMI가 높아도 체지방은 적을 수 있습니다.</li>
+<li><strong>체지방의 위치를 알 수 없습니다.</strong> BMI가 정상이어도 복부에 지방이 쌓이면 위험할 수 있어, 허리둘레(남성 90cm 이상, 여성 85cm 이상이면 복부비만)를 함께 봅니다.</li>
+<li><strong>성인(만 18세 이상) 기준입니다.</strong> 어린이와 청소년은 성장 곡선에 따른 별도 기준을 씁니다.</li></ul>
+<h2>기초대사량(BMR)은 무엇인가</h2>
+<p>기초대사량은 아무 활동도 하지 않고 누워 있어도 체온 유지, 호흡, 장기 활동에 쓰이는 최소한의 에너지입니다. CalcFin 계산기는 키, 체중, 나이, 성별로 추정하는 개정 해리스-베네딕트 방정식을 씁니다.</p>
+<p>남성: 88.362 + 13.397 × 체중 + 4.799 × 키 − 5.677 × 나이<br>여성: 447.593 + 9.247 × 체중 + 3.098 × 키 − 4.330 × 나이</p>
+<h3>활동 대사량까지 보면</h3>
+<p>하루 총 소비 에너지는 기초대사량에 활동 계수를 곱해 어림합니다. 계수는 거의 앉아 있으면 1.2, 가벼운 운동 주 1~3회 1.375, 중간 운동 주 3~5회 1.55, 활발한 운동 주 6~7회 1.725를 씁니다.</p>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>예시</th><th>BMR</th><th>활동 거의 없음(1.2)</th><th>가벼운 운동(1.375)</th><th>중간 운동(1.55)</th><th>활발한 운동(1.725)</th></tr></thead><tbody><tr><td>35세 남성, 175cm, 75kg</td><td>1,734kcal</td><td>2,081kcal</td><td>2,385kcal</td><td>2,688kcal</td><td>2,992kcal</td></tr><tr><td>30세 여성, 162cm, 55kg</td><td>1,328kcal</td><td>1,594kcal</td><td>1,826kcal</td><td>2,059kcal</td><td>2,291kcal</td></tr></tbody></table></div>
+<h2>이 숫자를 쓸 때 주의할 점</h2>
+<ul><li><strong>모두 추정값입니다.</strong> 같은 키·체중·나이라도 근육량, 유전, 호르몬에 따라 실제 대사량은 달라집니다.</li>
+<li><strong>활동 계수는 본인의 활동을 과대평가하기 쉽습니다.</strong> 판단이 어려우면 낮은 쪽 계수로 어림하는 편이 현실에 가깝습니다.</li>
+<li><strong>체중 조절 목표는 개인 상황에 맞춰야 합니다.</strong> 계산기의 감량·증량 칼로리는 단순한 참고치이고, 기초대사량보다 지나치게 적게 먹는 방식은 권하지 않습니다. 질환이 있거나 체중 변화가 크다면 의료진이나 영양 전문가와 상담하세요.</li></ul>
+<p>BMI는 몸 상태를 점검하는 출발점이고 진단 자체가 아닙니다. 정확한 평가는 건강검진과 전문가 상담으로 받으세요.</p>
+<a class="guide-cta" href="/19-bmi">BMI 계산기 열기</a> <a class="guide-cta" href="/20-bmr">기초대사량 계산기 열기</a>
+<h3>참고한 공식 자료</h3><ul><li><a href="https://www.kosso.or.kr/" target="_blank" rel="noopener noreferrer">대한비만학회(비만 진료지침)</a></li><li><a href="https://www.kdca.go.kr/" target="_blank" rel="noopener noreferrer">질병관리청(국민건강영양조사)</a></li></ul>
+<p class="editorial-note">이 글은 일반적인 정보 제공을 위한 것이며 세무·노무·금융 자문이 아닙니다. 법령과 요율은 바뀔 수 있으니 실제 적용 전에는 해당 기관의 최신 안내를 확인하세요.</p>
+<nav class="editorial-related" aria-label="관련 계산기와 글"><h3>함께 보면 좋은 계산기와 글</h3><div class="related-grid"><a class="related-link" href="/19-bmi">BMI 계산기<span class="arr" aria-hidden="true">→</span></a><a class="related-link" href="/20-bmr">기초대사량 계산기<span class="arr" aria-hidden="true">→</span></a><a class="related-link" href="/guides">가이드 글 전체 보기<span class="arr" aria-hidden="true">→</span></a></div></nav>
+</article>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-9570087715213390"
+     data-ad-slot="3457075379"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<div class="site-footer"><p>© 2026 CalcFin · 본 계산기는 참고용입니다</p>
+    <p style="margin-top:6px"><a href="/privacy" style="color:var(--accent)">개인정보처리방침</a> &nbsp;·&nbsp; <a href="/terms">이용약관</a></p><p><a href="/">전체 계산기 목록</a> &nbsp;·&nbsp; <a href="/guides">가이드 글</a> &nbsp;·&nbsp; <a href="/about">사이트 소개</a> &nbsp;·&nbsp; <a href="/contact">문의 및 오류 제보</a></p></div></div></body></html>
