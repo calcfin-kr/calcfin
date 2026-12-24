@@ -13,6 +13,7 @@
 function fw(n){if(n>=100000000)return(n/100000000).toFixed(1)+'억원';if(n>=10000)return Math.round(n/10000).toLocaleString()+'만원';return Math.round(n).toLocaleString()+'원'}
 function calc(){
   const rev=+document.getElementById('rev').value,cogs=+document.getElementById('cogs').value,opex=+document.getElementById('opex').value,tax=+document.getElementById('tax').value;
+  if(!(rev>0)){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">매출액을 0보다 크게 입력해 주세요.</p>';return}
   const gross=rev-cogs,op=gross-opex,net=op-tax;
   const gm=((gross/rev)*100).toFixed(1),om=((op/rev)*100).toFixed(1),nm=((net/rev)*100).toFixed(1);
   document.getElementById('res').innerHTML=`<div class="card-title">마진 계산 결과</div><div class="result-hero r2"><div class="ri hl"><div class="rl">매출총이익</div><div class="rv">${fw(gross)}</div><div class="rs">마진율 ${gm}%</div></div><div class="ri info"><div class="rl">영업이익</div><div class="rv">${fw(op)}</div><div class="rs">마진율 ${om}%</div></div><div class="ri gold"><div class="rl">순이익</div><div class="rv">${fw(net)}</div><div class="rs">마진율 ${nm}%</div></div><div class="ri ${net<0?'danger':''}"><div class="rl">손익 여부</div><div class="rv">${net>=0?'✅ 흑자':'❌ 적자'}</div></div></div>`

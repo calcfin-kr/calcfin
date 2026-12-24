@@ -25,6 +25,7 @@ const RATES={usd_krw:{r:1380,u:'KRW/USD'},krw_usd:{r:1/1380,u:'USD/KRW'},eur_krw
 document.getElementById('pair').addEventListener('change',function(){const p=RATES[this.value];document.getElementById('rate').value=p.r.toFixed(4);document.getElementById('rateUnit').textContent=p.u});
 function calc(){
   const amt=+document.getElementById('amt').value,rate=+document.getElementById('rate').value;
+  if(!(amt>=0&&rate>0)){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">적용 환율을 0보다 크게 입력해 주세요.</p>';return}
   const pair=document.getElementById('pair').value;
   const result=amt*rate;
   const [from,to]=pair.split('_').map(x=>x.toUpperCase());

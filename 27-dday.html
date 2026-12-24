@@ -11,12 +11,15 @@
 <div class="card anim-2" id="res"><div class="empty-state"><div class="empty-icon">📆</div><div>목표 날짜를 입력하고 계산하세요</div></div></div></div>
 <script>
 let btype='today';document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('[data-b]').forEach(x=>x.classList.remove('active'));this.classList.add('active');btype=this.dataset.b;document.getElementById('baseField').style.display=btype==='custom'?'':'none'}));
-const now=new Date();document.getElementById('target').valueAsDate=new Date(now.getTime()+100*86400000);
+const now=new Date();
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+document.getElementById('target').value=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()+100));
 function fmt(d){return d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})}
 function calc(){
   const name=document.getElementById('name').value||'목표일';
   const target=new Date(document.getElementById('target').value);if(isNaN(target))return;
   const base=btype==='today'?new Date():new Date(document.getElementById('base').value);
+  if(isNaN(base)){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">기준일을 선택해 주세요.</p>';return}
   base.setHours(0,0,0,0);target.setHours(0,0,0,0);
   const diff=Math.floor((target-base)/86400000);
   const label=diff>0?'D-'+diff:diff===0?'D-Day':'D+'+Math.abs(diff);

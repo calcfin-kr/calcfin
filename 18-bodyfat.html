@@ -16,6 +16,7 @@
 let gender='m';document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('[data-g]').forEach(x=>x.classList.remove('active'));this.classList.add('active');gender=this.dataset.g;document.getElementById('hipField').style.display=gender==='f'?'':'none'}));
 function calc(){
   const h=+document.getElementById('h').value,w=+document.getElementById('w').value,waist=+document.getElementById('waist').value,neck=+document.getElementById('neck').value;
+  if(!(h>0&&w>0&&neck>0&&waist>0&&(gender==='m'?waist>neck:+document.getElementById('hip').value>0&&waist+(+document.getElementById('hip').value)>neck))){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">키, 체중, 목둘레, 허리둘레를 모두 입력해 주세요. 여성은 엉덩이둘레도 필요합니다. 허리둘레는 목둘레보다 커야 합니다.</p>';return}
   let bf;
   if(gender==='m')bf=495/(1.0324-0.19077*Math.log10(waist-neck)+0.15456*Math.log10(h))-450;
   else{const hip=+document.getElementById('hip').value;bf=495/(1.29579-0.35004*Math.log10(waist+hip-neck)+0.22100*Math.log10(h))-450}

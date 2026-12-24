@@ -19,6 +19,7 @@ document.getElementById('impF').style.display=mode!=='budget2imp'?'':'none'}));
 function fw(n){return Math.round(n).toLocaleString()}
 function calc(){
   const budget=+document.getElementById('budget').value,cpm=+document.getElementById('cpm').value,imp_in=+document.getElementById('imp').value,ctr=+document.getElementById('ctr').value/100;
+  if(!(mode==='budget2imp'?budget>0&&cpm>0:mode==='imp2budget'?imp_in>0&&cpm>0:budget>0&&imp_in>0)){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">선택한 계산에 필요한 광고비, CPM, 노출 수를 0보다 크게 입력해 주세요.</p>';return}
   let imp,cost,actualCPM;
   if(mode==='budget2imp'){cost=budget;actualCPM=cpm;imp=Math.floor(budget/cpm*1000)}
   else if(mode==='imp2budget'){imp=imp_in;actualCPM=cpm;cost=Math.round(imp_in/1000*cpm)}

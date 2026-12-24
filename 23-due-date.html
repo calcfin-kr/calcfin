@@ -10,11 +10,12 @@
 <script>
 let cycle=28;document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('[data-c]').forEach(x=>x.classList.remove('active'));this.classList.add('active');cycle=+this.dataset.c}));
 function fmt(d){return d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})}
-document.getElementById('lmp').valueAsDate=new Date(Date.now()-30*86400000);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const td=new Date();document.getElementById('lmp').value=ymd(new Date(td.getFullYear(),td.getMonth(),td.getDate()-30));
 function calc(){
   const lmp=new Date(document.getElementById('lmp').value);if(isNaN(lmp))return;
   const adj=cycle-28,due=new Date(lmp.getTime()+(280+adj)*86400000);
-  const now=new Date(),ddays=Math.round((due-now)/86400000);
+  const now=new Date(ymd(new Date())),ddays=Math.round((due-now)/86400000);
   const weeks=Math.floor((now-lmp)/86400000/7),wdays=Math.floor(((now-lmp)/86400000)%7);
   const trimester=weeks<14?'1삼분기 (1~13주)':weeks<28?'2삼분기 (14~27주)':'3삼분기 (28주~)';
   document.getElementById('res').innerHTML=`<div class="card-title">출산 예정일 결과</div><div class="result-hero r2"><div class="ri hl"><div class="rl">출산 예정일</div><div class="rv" style="font-size:16px">${fmt(due)}</div></div><div class="ri gold"><div class="rl">D-Day</div><div class="rv">${ddays>0?'D-'+ddays:'D+'+Math.abs(ddays)}</div></div><div class="ri info"><div class="rl">현재 임신 주수</div><div class="rv">${weeks}주 ${wdays}일</div></div><div class="ri"><div class="rl">삼분기</div><div class="rv" style="font-size:13px">${trimester}</div></div></div>`

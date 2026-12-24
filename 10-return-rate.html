@@ -15,6 +15,7 @@
 function fw(n){return Math.round(n).toLocaleString()+'원'}
 function calc(){
   const buy=+document.getElementById('buy').value,sell=+document.getElementById('sell').value,months=+document.getElementById('months').value,fee=+document.getElementById('fee').value;
+  if(!(buy>0&&months>0)){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">매수 금액과 투자 기간을 0보다 크게 입력해 주세요.</p>';return}
   const profit=sell-buy-fee,rate=((profit/buy)*100).toFixed(2),annualRate=(rate/months*12).toFixed(2);
   const isProfit=profit>=0;
   document.getElementById('res').innerHTML=`<div class="card-title">수익률 계산 결과</div>

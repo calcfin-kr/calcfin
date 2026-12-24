@@ -12,6 +12,7 @@
 function fw(n){return Math.round(n).toLocaleString()+'원'}
 function calc(){
   const cost=+document.getElementById('cost').value,gain=+document.getElementById('gain').value,months=+document.getElementById('months').value;
+  if(!(cost>0&&months>0)){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">투자 비용과 기간을 0보다 크게 입력해 주세요.</p>';return}
   const profit=gain-cost,roi=((profit/cost)*100).toFixed(2),annualROI=(roi/months*12).toFixed(2);
   const isPos=profit>=0;
   document.getElementById('res').innerHTML=`<div class="card-title">ROI 계산 결과</div><div class="result-hero r2"><div class="ri ${isPos?'hl':'danger'}"><div class="rl">ROI</div><div class="rv">${isPos?'+':''}${roi}%</div></div><div class="ri ${isPos?'gold':'danger'}"><div class="rl">순이익</div><div class="rv">${isPos?'+':''}${fw(profit)}</div></div><div class="ri info"><div class="rl">연환산 ROI</div><div class="rv">${annualROI}%</div></div><div class="ri"><div class="rl">수익/투자 배수</div><div class="rv">${(gain/cost).toFixed(2)}x</div></div></div>`

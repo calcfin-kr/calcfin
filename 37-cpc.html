@@ -21,6 +21,7 @@ function fw(n){return Math.round(n).toLocaleString()}
 function calc(){
   const budget=+document.getElementById('budget').value,cpc=+document.getElementById('cpc').value,clicks_in=+document.getElementById('clicks').value;
   const cvr=+document.getElementById('cvr').value/100,val=+document.getElementById('value').value;
+  if(!(mode==='budget2clicks'?budget>0&&cpc>0:mode==='clicks2budget'?clicks_in>0&&cpc>0:budget>0&&clicks_in>0)){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">선택한 계산에 필요한 광고비, 클릭당 비용, 클릭 수를 0보다 크게 입력해 주세요.</p>';return}
   let totalClicks,totalBudget,actualCPC;
   if(mode==='budget2clicks'){actualCPC=cpc;totalBudget=budget;totalClicks=Math.floor(budget/cpc)}
   else if(mode==='clicks2budget'){actualCPC=cpc;totalClicks=clicks_in;totalBudget=clicks_in*cpc}

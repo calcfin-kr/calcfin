@@ -7,11 +7,12 @@
 <button class="calc-btn" onclick="calc()">계산하기</button></div>
 <div class="card anim-2" id="res"><div class="empty-state"><div class="empty-icon">🤰</div><div>마지막 생리 시작일을 입력하고 계산하세요</div></div></div></div>
 <script>
-document.getElementById('lmp').valueAsDate=new Date(Date.now()-70*86400000);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const td=new Date();document.getElementById('lmp').value=ymd(new Date(td.getFullYear(),td.getMonth(),td.getDate()-70));
 function fmt(d){return d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})}
 function calc(){
   const lmp=new Date(document.getElementById('lmp').value);if(isNaN(lmp))return;
-  const now=new Date(),totalDays=Math.floor((now-lmp)/86400000),weeks=Math.floor(totalDays/7),days=totalDays%7;
+  const now=new Date(ymd(new Date())),totalDays=Math.floor((now-lmp)/86400000),weeks=Math.floor(totalDays/7),days=totalDays%7;
   const due=new Date(lmp.getTime()+280*86400000),ddays=Math.round((due-now)/86400000);
   const months=Math.floor(totalDays/30.5);
   const stage=weeks<14?'초기':weeks<28?'중기':'말기';

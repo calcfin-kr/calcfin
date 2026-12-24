@@ -11,8 +11,9 @@
 <script>
 let inc=0;document.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',function(){document.querySelectorAll('[data-i]').forEach(x=>x.classList.remove('active'));this.classList.add('active');inc=+this.dataset.i}));
 const now=new Date();
-document.getElementById('s').valueAsDate=new Date(now.getFullYear(),now.getMonth(),1);
-document.getElementById('e').valueAsDate=now;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+document.getElementById('s').value=ymd(new Date(now.getFullYear(),now.getMonth(),1));
+document.getElementById('e').value=ymd(now);
 function calc(){
   const s=new Date(document.getElementById('s').value),e=new Date(document.getElementById('e').value);if(isNaN(s)||isNaN(e))return;
   const days=Math.abs(Math.floor((e-s)/86400000))+inc;

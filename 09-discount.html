@@ -19,6 +19,7 @@ sy('rate','rateR');
 function fw(n){return Math.round(n).toLocaleString()+'원'}
 function calc(){
   const orig=+document.getElementById('orig').value;
+  if(!(orig>0)){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">정가를 0보다 크게 입력해 주세요.</p>';return}
   let rate,discPrice,savedAmt;
   if(mode==='price2disc'){rate=+document.getElementById('rate').value;discPrice=Math.round(orig*(1-rate/100));savedAmt=orig-discPrice}
   else{discPrice=+document.getElementById('disc').value;savedAmt=orig-discPrice;rate=((savedAmt/orig)*100).toFixed(1)}

@@ -17,16 +17,17 @@ sy('rate','rateR');sy('yrs','yrsR');
 function fw(n){if(n>=100000000)return(n/100000000).toFixed(1)+'억원';if(n>=10000)return Math.round(n/10000).toLocaleString()+'만원';return Math.round(n).toLocaleString()+'원'}
 function calc(){
   const init=+document.getElementById('init').value,mo=+document.getElementById('monthly').value,r=+document.getElementById('rate').value,y=+document.getElementById('yrs').value;
+  if(!(init>=0&&mo>=0&&init+mo>0&&r>=0&&y>0)){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">초기 투자금이나 월 적립액 가운데 하나는 0보다 크게, 기간은 1년 이상으로 입력해 주세요.</p>';return}
   const mr=r/100/12,months=y*12;
   let bal=init;
   for(let i=0;i<months;i++) bal=bal*(1+mr)+mo;
   const total=Math.round(bal),invested=init+mo*months,profit=total-invested;
-  const roi=((profit/invested)*100).toFixed(1);
+  const roi=((profit/invested)*100).toFixed(1),share=((profit/total)*100).toFixed(1);
   document.getElementById('res').innerHTML=`<div class="card-title">복리 수익 결과</div>
   <div class="ri hl" style="padding:24px;text-align:center;margin-bottom:14px;border:1px solid rgba(0,212,170,.3);border-radius:10px;background:rgba(0,212,170,.05)"><div class="rl">${y}년 후 총 자산</div><div class="rv" style="font-size:28px">${fw(total)}</div></div>
   <div class="result-hero r2"><div class="ri info"><div class="rl">총 투자원금</div><div class="rv">${fw(invested)}</div></div><div class="ri gold"><div class="rl">복리 수익</div><div class="rv">${fw(profit)}</div><div class="rs">수익률 ${roi}%</div></div></div>
-  <div class="prog-wrap"><div class="prog-labels"><span>원금 ${(100-+roi>0?(100-+roi).toFixed(1):0)}%</span><span>수익 ${roi}%</span></div><div class="prog-track"><div class="prog-fill" id="pf" style="background:linear-gradient(90deg,var(--accent),var(--gold))"></div></div></div>`;
-  setTimeout(()=>{document.getElementById('pf').style.width=Math.min(+roi,100)+'%'},100)
+  <div class="prog-wrap"><div class="prog-labels"><span>자산 중 원금 ${(100-+share).toFixed(1)}%</span><span>자산 중 수익 ${share}%</span></div><div class="prog-track"><div class="prog-fill" id="pf" style="background:linear-gradient(90deg,var(--accent),var(--gold))"></div></div></div>`;
+  setTimeout(()=>{document.getElementById('pf').style.width=share+'%'},100)
 }
 calc();
 </script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9570087715213390"

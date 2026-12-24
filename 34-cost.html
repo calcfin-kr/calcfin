@@ -17,6 +17,7 @@ document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',func
 function fw(n){return Math.round(n).toLocaleString()+'원'}
 function calc(){
   const cost=+document.getElementById('cost').value;
+  if(!(mode==='cost2price'?cost>0&&+document.getElementById('margin').value<100:cost>0&&+document.getElementById('price').value>0)){document.getElementById('res').innerHTML='<div class="card-title">입력값을 확인해 주세요</div><p role="alert">원가와 판매가는 0보다 크게, 마진율은 100%보다 작게 입력해 주세요.</p>';return}
   let price,margin,profit;
   if(mode==='cost2price'){margin=+document.getElementById('margin').value;price=Math.round(cost/(1-margin/100));profit=price-cost}
   else{price=+document.getElementById('price').value;profit=price-cost;margin=((profit/price)*100).toFixed(1)}
